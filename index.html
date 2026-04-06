@@ -33,6 +33,13 @@
   /* Nav button selected in dark: WHITE bg dark text (Altenar default) */
   --navsel-bg:#ffffff; --navsel-col:#111318;
 }
+/* V2 grey headers — applied via body.v2 class */
+body.v2{
+  --hbg:#2a2f3a; --hcol:#9da4ae;
+}
+body.v2.light{
+  --hbg:#53565a; --hcol:#ffffff;
+}
 body.light{
   --pg:#eef0f4; --nav:#fff; --card:#fff; --el:#eef0f4; --el2:#e2e5ea;
   --b1:rgba(0,0,0,.08); --b2:rgba(0,0,0,.16);
@@ -336,7 +343,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 <div class="shell">
 
 <nav class="tnav">
-  <div class="logo">YOUR<em>BRAND</em></div>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
   <div class="nl on">Deportes</div>
   <div class="nl">Casino</div>
   <div class="nl">Casino en Vivo</div>
@@ -486,7 +493,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 <div class="page" id="pg-tournament">
 <div class="shell">
 <nav class="tnav">
-  <div class="logo">YOUR<em>BRAND</em></div>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
   <div class="nl on">Deportes</div><div class="nl">Casino</div><div class="nl">Casino en Vivo</div><div class="nl">Promociones</div>
   <div class="nsp"></div><button class="bi">Iniciar Sesión</button><button class="br">Registrarse</button>
 </nav>
@@ -609,7 +616,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 <div class="page" id="pg-event">
 <div class="shell">
 <nav class="tnav">
-  <div class="logo">YOUR<em>BRAND</em></div>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
   <div class="nl on">Deportes</div><div class="nl">Casino</div><div class="nl">Casino en Vivo</div><div class="nl">Promociones</div>
   <div class="nsp"></div><button class="bi">Iniciar Sesión</button><button class="br">Registrarse</button>
 </nav>
@@ -685,8 +692,8 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <span class="mktsec-minus">—</span>
     </div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">2 · NY Knicks</span><span class="ob2-val">2.05</span></button>
-      <button class="ob2 sel"><span class="ob2-lbl">1 · ATL Hawks</span><span class="ob2-val">1.80</span></button>
+      <button class="ob2"><span class="ob2-lbl">NY Knicks</span><span class="ob2-val">+105</span></button>
+      <button class="ob2 sel"><span class="ob2-lbl">ATL Hawks</span><span class="ob2-val">-121</span></button>
     </div>
   </div>
 
@@ -711,8 +718,8 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       </div>
     </div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">2 +1.5 · NY Knicks</span><span class="ob2-val">1.92</span></button>
-      <button class="ob2"><span class="ob2-lbl">1 -1.5 · ATL Hawks</span><span class="ob2-val">1.88</span></button>
+      <button class="ob2"><span class="ob2-lbl">NY Knicks +1.5</span><span class="ob2-val">-108</span></button>
+      <button class="ob2"><span class="ob2-lbl">ATL Hawks -1.5</span><span class="ob2-val">-112</span></button>
     </div>
     <!-- Slider — kept as-is, it's a unique Altenar feature -->
     <div style="padding:8px 14px 14px;">
@@ -735,8 +742,8 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       </div>
     </div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">Over 229</span><span class="ob2-val">1.92</span></button>
-      <button class="ob2"><span class="ob2-lbl">Under 229</span><span class="ob2-val">1.88</span></button>
+      <button class="ob2"><span class="ob2-lbl">Over 229</span><span class="ob2-val">-110</span></button>
+      <button class="ob2"><span class="ob2-lbl">Under 229</span><span class="ob2-val">-110</span></button>
     </div>
     <div style="padding:8px 14px 14px;">
       <div style="display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--red);">229</div>
@@ -762,7 +769,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
           <span style="color:var(--t3);font-size:14px;cursor:pointer;">×</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <div style="font-size:16px;font-weight:700;color:var(--red);">1.80</div>
+          <div style="font-size:16px;font-weight:700;color:var(--red);">-121</div>
           <input style="width:80px;background:var(--el2);border:1px solid var(--b2);border-radius:5px;padding:5px 8px;font-size:12px;color:var(--t1);font-family:inherit;text-align:right;" placeholder="Stake" value="10.00">
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--t3);">
@@ -891,6 +898,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <tr><td>Active sport pill tab (Live Now)</td><td>1</td><td>1 — kept. Correct use.</td><td>Kept</td></tr>
       <tr><td>Selected odds button</td><td>Showed as WHITE (Altenar default) — no brand signal</td><td>1 — RED fill. Changed to brand color to signal active betting action.</td><td>Changed from white → red</td></tr>
       <tr><td>Active date tab / filter pills</td><td>Multiple red fills scattered</td><td>Red fills maintained but as smaller pill shapes — reduced visual mass per element.</td><td>Refined</td></tr>
+      <tr><td>Header color V2 toggle</td><td>N/A</td><td>Toggle in top bar switches all section/panel headers from red fill (#e4002b) to dark steel grey (#2a2f3a dark / #53565a light). Red is then reserved exclusively for: LIVE badge, selected odds button, active sport pill, active filter pill, Place Bet CTA. Use this to present both options to Altenar team.</td><td>User request — V2 grey reduces total red by an additional 6 elements, leaving only functional/action states in red.</td></tr>
       <tr><td>Total simultaneous red on screen</td><td>~10–12 elements</td><td>~7–8. A 30–40% reduction in red surface area, concentrated in structural chrome (headers) and a single action state (selected odds).</td><td>Net reduction</td></tr>
     </table>
   </div>
@@ -903,6 +911,12 @@ function setMode(m){
   document.body.className=m;
   document.getElementById('bd').className='cb'+(m==='dark'?' on':'');
   document.getElementById('bl').className='cb'+(m==='light'?' on':'');
+}
+function setColor(v){
+  const b=document.body;
+  if(v==='v2'){b.classList.add('v2');}else{b.classList.remove('v2');}
+  document.getElementById('bv1').className='cb'+(v==='v1'?' on':'');
+  document.getElementById('bv2').className='cb'+(v==='v2'?' on':'');
 }
 function setPage(p){
   document.querySelectorAll('.page,.specpanel').forEach(el=>el.classList.remove('on'));
