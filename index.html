@@ -3,42 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Sportsbook — Full Spec & Mockup</title>
+<title>Appuesta — Sportsbook Mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ─── CHROME ─────────────────────────── */
-.chrome{position:fixed;top:0;left:0;right:0;z-index:9999;height:38px;background:#0a0a0a;display:flex;align-items:center;padding:0 16px;gap:10px;border-bottom:1px solid #1a1a1a;}
-.cl{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;color:#444;text-transform:uppercase;letter-spacing:.08em;}
-.cb{padding:4px 13px;border-radius:14px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #333;color:#555;background:transparent;}
-.cb.on{background:#e4002b;color:#fff;border-color:#e4002b;}
-.pbtns{display:flex;gap:6px;margin-left:20px;}
-.pb{padding:4px 12px;border-radius:14px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #333;color:#555;background:transparent;}
-.pb.on{background:#334155;color:#fff;border-color:#334155;}
+/* ── TOOLBAR ── */
+.bar{position:fixed;top:0;left:0;right:0;z-index:9999;height:36px;background:#0a0a0a;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #1c1c1c;flex-wrap:nowrap;}
+.bl{font-family:Inter,sans-serif;font-size:9px;font-weight:700;color:#3a3a3a;text-transform:uppercase;letter-spacing:.09em;white-space:nowrap;}
+.bb{padding:3px 11px;border-radius:12px;font-family:Inter,sans-serif;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #2a2a2a;color:#555;background:transparent;white-space:nowrap;}
+.bb.on{background:#e4002b;color:#fff;border-color:#e4002b;}
+.bb.on2{background:#334155;color:#fff;border-color:#334155;}
+.bsep{width:1px;height:18px;background:#1c1c1c;flex-shrink:0;}
 
-/* ─── TOKENS ─────────────────────────── */
-/* DARK — calibrated for visible depth */
+/* ── DESIGN TOKENS ── */
+/* V1 = red headers (default) */
 :root{
   --pg:#0d0f12; --nav:#13161c; --card:#181c23; --el:#22262f; --el2:#2a2f3a;
   --b1:rgba(255,255,255,.07); --b2:rgba(255,255,255,.13);
   --t1:#f0f0ef; --t2:#9da4ae; --t3:#606672;
-  --red:#e4002b; --rdim:rgba(228,0,43,.12);
-  --hbg:#e4002b; --hcol:#fff;
-  /* Odds buttons dark: dark grey bg, white text
-     White selected state */
+  --red:#e4002b; --rdim:rgba(228,0,43,.11);
+  --hbg:#e4002b; --hcol:#ffffff;
   --odd-bg:#22262f; --odd-col:#f0f0ef;
   --odd-s:#e4002b; --odd-sc:#fff;
-  /* Boost cards: white on dark — restoring per user preference + hierarchy */
   --bc-bg:#ffffff; --bc-bdr:#e5e7eb; --bc-t1:#111; --bc-t2:#6b7280;
   --chip:#22262f; --chipc:#f0f0ef;
-  /* Nav button selected in dark: WHITE bg dark text (Altenar default) */
-  --navsel-bg:#ffffff; --navsel-col:#111318;
-}
-/* V2 grey headers — applied via body.v2 class */
-body.v2{
-  --hbg:#2a2f3a; --hcol:#9da4ae;
-}
-body.v2.light{
-  --hbg:#53565a; --hcol:#ffffff;
 }
 body.light{
   --pg:#eef0f4; --nav:#fff; --card:#fff; --el:#eef0f4; --el2:#e2e5ea;
@@ -50,41 +37,41 @@ body.light{
   --odd-s:#e4002b; --odd-sc:#fff;
   --bc-bg:#fff; --bc-bdr:#e5e7eb; --bc-t1:#111; --bc-t2:#6b7280;
   --chip:#eef0f4; --chipc:#111318;
-  --navsel-bg:#e4002b; --navsel-col:#fff;
 }
+/* V2 = grey headers */
+body.v2       { --hbg:#2a2f3a; --hcol:#9da4ae; }
+body.v2.light { --hbg:#53565a; --hcol:#ffffff; }
 
-/* ─── BASE ───────────────────────────── */
+/* ── BASE ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--pg);color:var(--t1);font-size:13px;padding-top:38px;transition:background .2s,color .2s;}
-.page{display:none;} .page.on{display:block;}
+body{font-family:Inter,-apple-system,sans-serif;background:var(--pg);color:var(--t1);font-size:13px;padding-top:36px;transition:background .2s,color .2s;}
+.pg{display:none;}.pg.on{display:block;}
 
-/* ─── SHELL ──────────────────────────── */
-.shell{display:grid;grid-template-columns:220px 1fr 258px;min-height:calc(100vh - 38px);}
+/* ── 3-COL SHELL ── */
+.shell{display:grid;grid-template-columns:220px 1fr 258px;min-height:calc(100vh - 36px);}
 
-/* ─── TOP NAV ────────────────────────── */
-.tnav{grid-column:1/-1;background:var(--nav);border-bottom:1px solid var(--b1);display:flex;align-items:center;height:50px;padding:0 16px;gap:3px;position:sticky;top:38px;z-index:100;}
-.logo{font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-.4px;margin-right:14px;flex-shrink:0;}
-.logo em{color:var(--red);font-style:normal;}
+/* ── TOP NAV ── */
+.tnav{grid-column:1/-1;background:var(--nav);border-bottom:1px solid var(--b1);display:flex;align-items:center;height:50px;padding:0 16px;gap:3px;position:sticky;top:36px;z-index:100;}
+.logo{margin-right:14px;flex-shrink:0;display:flex;align-items:center;}
+.logo img{height:24px;width:auto;display:block;}
 .nl{padding:6px 12px;border-radius:5px;font-size:12px;font-weight:500;color:var(--t2);cursor:pointer;white-space:nowrap;}
 .nl.on{color:var(--red);}
 .nsp{flex:1;}
-.bi{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:600;color:var(--t1);border:1px solid var(--b2);background:transparent;cursor:pointer;font-family:inherit;}
-.br{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:600;color:#fff;background:var(--red);border:none;cursor:pointer;font-family:inherit;}
+.ni{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:600;color:var(--t1);border:1px solid var(--b2);background:transparent;cursor:pointer;font-family:inherit;}
+.nr{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:600;color:#fff;background:var(--red);border:none;cursor:pointer;font-family:inherit;}
 
-/* ─── SIDEBAR ────────────────────────── */
-.sb{background:var(--nav);border-right:1px solid var(--b1);overflow-y:auto;max-height:calc(100vh - 88px);position:sticky;top:88px;}
+/* ── SIDEBAR ── */
+.sb{background:var(--nav);border-right:1px solid var(--b1);overflow-y:auto;max-height:calc(100vh - 86px);position:sticky;top:86px;}
 .sbq{display:flex;gap:3px;padding:8px 10px;border-bottom:1px solid var(--b1);}
 .sqb{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:5px;font-size:11px;font-weight:600;color:var(--t2);cursor:pointer;}
 .sqb.lv{background:var(--red);color:#fff;}
-.sqb svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5;}
 .ld{width:6px;height:6px;border-radius:50%;background:#fff;animation:ld 1.5s infinite;}
 @keyframes ld{0%,100%{opacity:1}50%{opacity:.3}}
-/* Sidebar section header: RED FILL — REF SuperBets+BDS both use brand fill */
+/* Sidebar section header — brand fill (V1) or grey (V2) */
 .sbh{padding:9px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--hcol);background:var(--hbg);display:flex;align-items:center;justify-content:space-between;}
 .sbh-r{display:flex;align-items:center;gap:8px;}
-.sbh-tab{font-size:10px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;}
-.sbh-minus{color:rgba(255,255,255,.65);font-size:14px;cursor:pointer;}
-/* League row: 40px height, 14px pad, sport-ball icons */
+.sbh-x{color:rgba(255,255,255,.6);font-size:14px;cursor:pointer;}
+/* League row */
 .sbr{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;min-height:40px;border-bottom:1px solid var(--b1);transition:background .1s;}
 .sbr:hover{background:var(--rdim);}
 .sbr.on{background:var(--rdim);border-left:2px solid var(--red);padding-left:12px;}
@@ -94,14 +81,13 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--pg);color:var
 .sbr.on .sbn{color:var(--t1);font-weight:500;}
 .slv{background:var(--red);color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:8px;flex-shrink:0;}
 
-/* ─── DATE BAR ───────────────────────── */
+/* ── SHARED MAIN ELEMENTS ── */
 .dbar{display:flex;overflow-x:auto;background:var(--nav);border-bottom:1px solid var(--b1);}
 .dt{padding:13px 18px;font-size:12px;font-weight:500;color:var(--t3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0;}
 .dt.on{color:var(--red);border-bottom-color:var(--red);}
 .dt b{font-size:14px;font-weight:700;margin-left:3px;}
 
-/* ─── SPORT ICON BAR ─────────────────── */
-/* REF SuperBets: plain icon + label, no circle border, subtle hover only */
+/* Sport icon bar — plain icons, no circles */
 .spbar{display:flex;align-items:center;gap:0;padding:10px 12px;background:var(--nav);border-bottom:1px solid var(--b1);overflow-x:auto;}
 .spi{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 11px;cursor:pointer;flex-shrink:0;min-width:56px;border-radius:6px;transition:background .1s;}
 .spi:hover{background:var(--el);}
@@ -110,9 +96,8 @@ body{font-family:'Inter',-apple-system,sans-serif;background:var(--pg);color:var
 .spi.on svg{stroke:var(--red);}
 .spil{font-size:11px;font-weight:500;color:var(--t3);white-space:nowrap;}
 .spi.on .spil{color:var(--red);font-weight:600;}
-.sp-arr{display:flex;align-items:center;padding:0 6px;color:var(--t3);font-size:20px;cursor:pointer;}
 
-/* ─── FEATURED CARDS ─────────────────── */
+/* Featured cards */
 .fstrip{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;background:var(--pg);border-bottom:1px solid var(--b1);}
 .fc{background:var(--card);border-radius:10px;border:1px solid var(--b1);min-width:228px;overflow:hidden;flex-shrink:0;cursor:pointer;}
 body.light .fc{box-shadow:0 1px 4px rgba(0,0,0,.07);}
@@ -135,10 +120,7 @@ body.light .fc{box-shadow:0 1px 4px rgba(0,0,0,.07);}
 .fol{font-size:9px;color:var(--t3);font-weight:500;}
 .fob.sel .fol{color:rgba(255,255,255,.65);}
 
-/* ─── BOOSTED ODDS ───────────────────── */
-/* REF: White cards on dark — restoring user-preferred version.
-   SuperBets boosted cards are white on dark bg.
-   This creates the best contrast and hierarchy. */
+/* Boosted section — no fill header */
 .secw{padding:12px 14px 0;}
 .sech{display:flex;align-items:center;gap:7px;margin-bottom:10px;}
 .seci{color:var(--red);font-size:14px;}
@@ -160,24 +142,20 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .bcar{font-size:10px;color:#9ca3af;}
 .bcnv{font-size:16px;font-weight:700;color:#111;}
 
-/* ─── LIVE NOW ───────────────────────── */
+/* Live Now sport tabs */
 .lvw{padding:12px 14px 0;}
 .lvhdr{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
 .lvbadge{background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;display:flex;align-items:center;gap:5px;}
 .stabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:10px;}
-/* Sport tabs: pill, active = RED fill + icon (BDS Image 2 confirmed) */
 .stb{display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:20px;cursor:pointer;background:var(--el);font-size:12px;font-weight:500;color:var(--t2);white-space:nowrap;flex-shrink:0;transition:background .1s;}
 .stb:hover{background:var(--el2);}
 .stb.on{background:var(--red);color:#fff;}
 .stb svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;}
 
-/* ─── COLUMN HEADERS ─────────────────── */
+/* Match rows — 3-col American odds */
 .chdr{display:grid;grid-template-columns:1fr 82px 82px 82px 30px;gap:4px;padding:7px 12px;background:var(--card);border-bottom:1px solid var(--b1);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);}
 .chdr>div{text-align:center;}
 .chdr>div:first-child{text-align:left;}
-
-/* ─── MATCH ROWS ─────────────────────── */
-/* REF SuperBets live: ~72px total row height */
 .mrow{display:grid;grid-template-columns:1fr 82px 82px 82px 30px;gap:4px;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--b1);cursor:pointer;transition:background .1s;}
 .mrow:hover{background:var(--el);}
 .mrhdr{display:flex;align-items:center;gap:5px;margin-bottom:6px;}
@@ -185,12 +163,10 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .mrlg{font-size:9px;color:var(--t3);}
 .mrtr{display:flex;align-items:center;gap:7px;margin-bottom:4px;}
 .mrtr:last-of-type{margin-bottom:0;}
-.tbdg{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;overflow:hidden;}
+.tbdg{width:18px;height:18px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;}
 .mrtn{font-size:12px;font-weight:500;color:var(--t1);flex:1;}
 .mrsc{font-size:12px;font-weight:700;color:var(--t1);}
 .oc{display:flex;flex-direction:column;gap:3px;}
-/* Odds buttons: dark grey bg, white text unselected. RED bg when selected.
-   REF: Both SuperBets and BDS use dark grey odds with brand-color selection */
 .ob{width:100%;background:var(--odd-bg);border-radius:5px;padding:7px 6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:0.5px solid var(--b1);font-family:inherit;transition:background .1s;}
 .ob:hover{background:var(--el2);}
 .ob.sel{background:var(--odd-s);border-color:var(--odd-s);}
@@ -200,9 +176,10 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .ob.sel .obv{color:var(--odd-sc);}
 .exp{width:26px;height:26px;border-radius:50%;background:var(--el);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:13px;}
 
-/* ─── RIGHT PANEL ────────────────────── */
-.rp{background:var(--nav);border-left:1px solid var(--b1);display:flex;flex-direction:column;max-height:calc(100vh - 88px);position:sticky;top:88px;overflow-y:auto;}
+/* Right panel */
+.rp{background:var(--nav);border-left:1px solid var(--b1);display:flex;flex-direction:column;max-height:calc(100vh - 86px);position:sticky;top:86px;overflow-y:auto;}
 .rpsc{border-bottom:1px solid var(--b1);}
+/* Right panel headers — brand fill (V1) or grey (V2) */
 .rph{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--hbg);}
 .rpt{font-size:11px;font-weight:700;color:var(--hcol);text-transform:uppercase;letter-spacing:.07em;}
 .rpa{font-size:14px;color:rgba(255,255,255,.55);cursor:pointer;}
@@ -225,97 +202,74 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 .popk{font-size:10px;color:var(--t3);}
 .popchip{background:var(--chip);color:var(--chipc);font-size:11px;font-weight:700;padding:5px 8px;border-radius:5px;min-width:46px;text-align:center;flex-shrink:0;}
 
-/* ─── TOURNAMENT PAGE SPECIFIC ───────── */
-/* Breadcrumb */
+/* Tournament page specific */
 .bcrumb{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--nav);border-bottom:1px solid var(--b1);}
-.bcr-item{font-size:12px;color:var(--t2);cursor:pointer;}
-.bcr-sep{font-size:12px;color:var(--t3);}
-.bcr-active{font-size:12px;font-weight:600;color:#fff;background:var(--red);padding:3px 10px;border-radius:12px;}
-/* Page-level tabs: Match odds / Outrights / Boosted Odds
-   REF: plain text tabs, active = red text underline, NOT red fill */
+.bcri{font-size:12px;color:var(--t2);cursor:pointer;}
+.bcrs{font-size:12px;color:var(--t3);}
+.bcra{font-size:12px;font-weight:600;color:#fff;background:var(--red);padding:3px 10px;border-radius:12px;}
 .ptabs{display:flex;gap:0;padding:0 14px;background:var(--nav);border-bottom:1px solid var(--b1);}
 .ptab{padding:11px 14px;font-size:13px;font-weight:500;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
 .ptab.on{color:var(--red);border-bottom-color:var(--red);}
-/* Filter row: By League / By Time */
-.frow{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--pg);border-bottom:1px solid var(--b1);}
-/* Pill buttons: active=RED fill, inactive=dark bg
-   REF: Altenar own preview shows this exact pattern for By League/By Time */
+.frow{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--pg);border-bottom:1px solid var(--b1);flex-wrap:wrap;}
 .fpill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;}
 .fpill.on{background:var(--red);color:#fff;}
 .fpill.off{background:var(--el);color:var(--t2);}
-/* Date filter pills: same pattern */
 .dpill{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:none;font-family:inherit;}
 .dpill.on{background:var(--red);color:#fff;}
 .dpill.off{background:transparent;color:var(--t3);}
-/* Period pills: All / Main / 1st Half */
 .ppill{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:none;font-family:inherit;}
 .ppill.on{background:var(--el2);color:var(--t1);}
 .ppill.off{background:transparent;color:var(--t3);}
-/* Market selector buttons: Winner / Spread / Total
-   REF: Altenar shows Winner as filled (selected), others plain
-   CHANGED: Selected = dark elevated bg (NOT red), to reduce red count */
 .mktrow{display:flex;gap:6px;padding:10px 14px;background:var(--pg);border-bottom:1px solid var(--b1);flex-wrap:wrap;}
 .mktbtn{padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;}
 .mktbtn.on{background:var(--red);color:#fff;}
 .mktbtn.off{background:var(--el);color:var(--t2);}
-/* League group header — NOT red. Dark card with text only.
-   REF: SuperBets tournament page: "NBA · Estados Unidos" row is dark, no red fill */
 .lghdr{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--b1);border-top:1px solid var(--b1);}
-.lghdr-star{color:var(--t3);font-size:12px;}
-.lghdr-flag{width:16px;height:12px;border-radius:2px;background:var(--el);}
 .lghdr-name{font-size:12px;font-weight:600;color:var(--t1);flex:1;}
 .lghdr-r{display:flex;align-items:center;gap:8px;margin-left:auto;}
 .lghdr-bb{background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;}
 
-/* ─── GAME EVENT PAGE SPECIFIC ───────── */
-/* Scoreboard header */
+/* Game event page specific */
 .scoreboard{background:var(--card);border-bottom:1px solid var(--b1);padding:12px 14px;}
 .sb-league{font-size:11px;color:var(--t3);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-.sb-status{font-size:11px;color:var(--t2);}
-.sb-grid{display:grid;grid-template-columns:1fr 40px 40px 40px 40px 44px;gap:0;font-size:11px;}
-.sb-grid-hdr{display:grid;grid-template-columns:1fr 40px 40px 40px 40px 44px;gap:0;font-size:10px;color:var(--t3);padding-bottom:6px;border-bottom:1px solid var(--b1);margin-bottom:6px;}
+.sb-ghdr{display:grid;grid-template-columns:1fr 40px 40px 40px 40px 44px;gap:0;font-size:10px;color:var(--t3);padding-bottom:6px;border-bottom:1px solid var(--b1);margin-bottom:6px;}
 .sb-hc{text-align:center;}
-.sb-teamrow{display:flex;align-items:center;gap:8px;padding:5px 0;}
-.sb-team-badge{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;}
-.sb-teamname{font-size:13px;font-weight:600;color:var(--t1);flex:1;}
-.sb-cell{text-align:center;font-size:12px;color:var(--t2);}
-.sb-result{text-align:center;font-size:13px;font-weight:700;color:var(--t1);}
-/* Event market tabs: All / Main / Bet Builder... */
+.sb-trow{display:flex;align-items:center;gap:8px;padding:5px 0;}
+.sb-tbdg{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fff;}
+.sb-tn{font-size:13px;font-weight:600;color:var(--t1);flex:1;}
+.sb-c{text-align:center;font-size:12px;color:var(--t2);}
+.sb-r{text-align:center;font-size:13px;font-weight:700;color:var(--t1);}
 .etabs{display:flex;gap:0;padding:0 14px;background:var(--nav);border-bottom:1px solid var(--b1);overflow-x:auto;}
 .etab{padding:10px 13px;font-size:12px;font-weight:500;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0;}
 .etab.on{color:var(--red);border-bottom-color:var(--red);font-weight:600;}
-/* Market section */
 .mktsec{background:var(--card);border-bottom:1px solid var(--b1);margin-bottom:4px;}
 .mktsec-hdr{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--b1);}
-.mktsec-star{color:var(--t3);font-size:12px;}
-.mktsec-title{font-size:13px;font-weight:500;color:var(--t1);flex:1;}
-.mktsec-minus{color:var(--t3);font-size:14px;cursor:pointer;}
-/* 2-col odds layout for game page */
+.mktsec-t{font-size:13px;font-weight:500;color:var(--t1);flex:1;}
+.mktsec-x{color:var(--t3);font-size:14px;cursor:pointer;}
+/* 2-col odds for game page — team name only, American odds */
 .odds2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 14px;}
 .ob2{background:var(--odd-bg);border-radius:5px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:0.5px solid var(--b1);font-family:inherit;transition:background .1s;}
 .ob2:hover{background:var(--el2);}
 .ob2.sel{background:var(--odd-s);border-color:var(--odd-s);}
-.ob2-lbl{font-size:12px;font-weight:500;color:var(--t2);}
-.ob2.sel .ob2-lbl{color:rgba(255,255,255,.75);}
-.ob2-val{font-size:13px;font-weight:700;color:var(--odd-col);}
-.ob2.sel .ob2-val{color:var(--odd-sc);}
+.ob2-l{font-size:12px;font-weight:500;color:var(--t2);}
+.ob2.sel .ob2-l{color:rgba(255,255,255,.75);}
+.ob2-v{font-size:13px;font-weight:700;color:var(--odd-col);}
+.ob2.sel .ob2-v{color:var(--odd-sc);}
 
-/* ─── SPEC PANEL ─────────────────────── */
-.specpanel{display:none;padding:0;}
-.specpanel.on{display:block;}
-.spec-inner{max-width:960px;margin:0 auto;padding:32px 24px;font-family:'Inter',sans-serif;}
+/* Spec page */
+.specpanel{display:none;padding:0;}.specpanel.on{display:block;}
+.spec-inner{max-width:960px;margin:0 auto;padding:32px 24px;font-family:Inter,sans-serif;}
 .spec-inner h1{font-size:22px;font-weight:600;color:var(--t1);margin-bottom:6px;}
-.spec-inner .sub{font-size:13px;color:var(--t2);margin-bottom:32px;line-height:1.6;}
+.spec-sub{font-size:13px;color:var(--t2);margin-bottom:32px;line-height:1.6;}
 .spec-sec{margin-bottom:32px;}
 .spec-sec h2{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--b1);}
-.spec-table{width:100%;border-collapse:collapse;font-size:12px;}
-.spec-table th{text-align:left;padding:8px 10px;background:var(--el);color:var(--t3);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
-.spec-table td{padding:9px 10px;border-bottom:1px solid var(--b1);vertical-align:top;line-height:1.5;}
-.spec-table td:first-child{color:var(--t1);font-weight:500;width:22%;}
-.spec-table td:nth-child(2){color:#ef4444;width:26%;}
-.spec-table td:nth-child(3){color:#22c55e;width:26%;}
-.spec-table td:nth-child(4){color:var(--t2);width:26%;}
-.tag-ref{display:inline-block;background:var(--el);color:var(--t3);font-size:9px;padding:1px 6px;border-radius:8px;margin-top:3px;}
+.st{width:100%;border-collapse:collapse;font-size:12px;}
+.st th{text-align:left;padding:8px 10px;background:var(--el);color:var(--t3);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
+.st td{padding:9px 10px;border-bottom:1px solid var(--b1);vertical-align:top;line-height:1.5;}
+.st td:first-child{color:var(--t1);font-weight:500;width:20%;}
+.st td:nth-child(2){color:#f87171;width:27%;}
+.st td:nth-child(3){color:#4ade80;width:27%;}
+.st td:nth-child(4){color:var(--t2);width:26%;}
 
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px;}
@@ -323,53 +277,43 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 </head>
 <body class="dark">
 
-<!-- MODE / PAGE TOGGLE -->
-<div class="chrome">
-  <span class="cl">Mode</span>
-  <button class="cb on" id="bd" onclick="setMode('dark')">Dark</button>
-  <button class="cb" id="bl" onclick="setMode('light')">Light</button>
-  <div class="pbtns">
-    <button class="pb on" id="p1" onclick="setPage('home')">Homepage</button>
-    <button class="pb" id="p2" onclick="setPage('tournament')">Tournament / League</button>
-    <button class="pb" id="p3" onclick="setPage('event')">Game / Event</button>
-    <button class="pb" id="p4" onclick="setPage('spec')">Written Spec</button>
-  </div>
+<!-- ══ TOOLBAR ══ -->
+<div class="bar">
+  <span class="bl">Mode</span>
+  <button class="bb on" id="bdark" onclick="setMode('dark')">Dark</button>
+  <button class="bb" id="blight" onclick="setMode('light')">Light</button>
+  <div class="bsep"></div>
+  <span class="bl">Header Color</span>
+  <button class="bb on" id="bv1" onclick="setColor('v1')">V1 Red</button>
+  <button class="bb" id="bv2" onclick="setColor('v2')">V2 Grey</button>
+  <div class="bsep"></div>
+  <button class="bb on2" id="pp1" onclick="setPage('home')">Homepage</button>
+  <button class="bb" id="pp2" onclick="setPage('tournament')">Tournament</button>
+  <button class="bb" id="pp3" onclick="setPage('event')">Game / Event</button>
+  <button class="bb" id="pp4" onclick="setPage('spec')">Written Spec</button>
 </div>
 
-<!-- ════════════════════════════════════════
+<!-- ══════════════════════════════
+     REUSABLE SIDEBAR SNIPPET (macro)
+     Included inline per page
+══════════════════════════════ -->
+
+<!-- ════════════════════════════════
      PAGE 1: HOMEPAGE
-════════════════════════════════════════ -->
-<div class="page on" id="pg-home">
+════════════════════════════════ -->
+<div class="pg on" id="pg-home">
 <div class="shell">
-
 <nav class="tnav">
-  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
-  <div class="nl on">Deportes</div>
-  <div class="nl">Casino</div>
-  <div class="nl">Casino en Vivo</div>
-  <div class="nl">Promociones</div>
-  <div class="nsp"></div>
-  <button class="bi">Iniciar Sesión</button>
-  <button class="br">Registrarse</button>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta"></div>
+  <div class="nl on">Deportes</div><div class="nl">Casino</div><div class="nl">Casino en Vivo</div><div class="nl">Promociones</div>
+  <div class="nsp"></div><button class="ni">Iniciar Sesión</button><button class="nr">Registrarse</button>
 </nav>
-
 <aside class="sb">
-  <div class="sbq">
-    <div class="sqb lv"><div class="ld"></div>EN VIVO</div>
-    <div class="sqb"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.5"/><line x1="7.5" y1="7.5" x2="10.5" y2="10.5"/></svg>Buscar</div>
-    <div class="sqb">A–Z</div>
-  </div>
-  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-minus">▾</span></div>
-  <div class="sbh" style="margin-top:1px;">
-    <span>Top Leagues</span>
-    <div class="sbh-r"><span class="sbh-tab">Mis ligas</span><span class="sbh-minus">—</span></div>
-  </div>
-  <div class="sbr on">
-    <div class="sbi"><svg viewBox="0 0 18 18" stroke="#e85d26"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 2.8 Q9 9 5.5 15.2M12.5 2.8 Q9 9 12.5 15.2"/><line x1="1.5" y1="9" x2="16.5" y2="9"/></svg></div>
-    <span class="sbn">NBA</span><span class="slv">12</span>
-  </div>
+  <div class="sbq"><div class="sqb lv"><div class="ld"></div>EN VIVO</div><div class="sqb">Buscar</div><div class="sqb">A–Z</div></div>
+  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-x">▾</span></div>
+  <div class="sbh" style="margin-top:1px;"><span>Top Leagues</span><div class="sbh-r"><span class="sbh-x">—</span></div></div>
+  <div class="sbr on"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#e85d26"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 2.8 Q9 9 5.5 15.2M12.5 2.8 Q9 9 12.5 15.2"/><line x1="1.5" y1="9" x2="16.5" y2="9"/></svg></div><span class="sbn">NBA</span><span class="slv">12</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 2.8 Q9 9 5.5 15.2"/></svg></div><span class="sbn">WNBA</span></div>
-  <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">NCAAB</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 5 Q6.5 9 5.5 13M12.5 5 Q11.5 9 12.5 13"/></svg></div><span class="sbn">MLB</span><span class="slv">9</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><ellipse cx="9" cy="9" rx="4.5" ry="7" transform="rotate(30 9 9)"/></svg></div><span class="sbn">NFL</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><polygon points="9,5.5 11.5,8 10.5,11.5 7.5,11.5 6.5,8"/></svg></div><span class="sbn">UEFA Champions</span><span class="slv">3</span></div>
@@ -381,24 +325,23 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">Euroliga</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">World Cup 2026</span></div>
 </aside>
-
 <main style="overflow-y:auto;min-width:0;">
   <div class="dbar">
-    <div class="dt on">Today <b>06</b></div><div class="dt">Tue <b>07</b></div>
-    <div class="dt">Wed <b>08</b></div><div class="dt">Thu <b>09</b></div>
-    <div class="dt">Fri <b>10</b></div><div class="dt">Sat <b>11</b></div><div class="dt">Sun <b>12</b></div>
+    <div class="dt on">Today <b>06</b></div><div class="dt">Tue <b>07</b></div><div class="dt">Wed <b>08</b></div>
+    <div class="dt">Thu <b>09</b></div><div class="dt">Fri <b>10</b></div><div class="dt">Sat <b>11</b></div><div class="dt">Sun <b>12</b></div>
   </div>
   <div class="spbar">
     <div class="spi"><svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/></svg><span class="spil">Live</span></div>
     <div class="spi on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 4.5 Q12 12 7 19.5M17 4.5 Q12 12 17 19.5"/><line x1="2" y1="12" x2="22" y2="12"/></svg><span class="spil">Baloncesto</span></div>
     <div class="spi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 5 Q9 12 8 19M16 5 Q15 12 16 19"/></svg><span class="spil">Béisbol</span></div>
     <div class="spi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="12,7 15,10.5 14,15 10,15 9,10.5"/></svg><span class="spil">Fútbol</span></div>
+    <div class="spi"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="10" transform="rotate(30 12 12)"/></svg><span class="spil">NFL</span></div>
+    <div class="spi"><svg viewBox="0 0 24 24"><line x1="5" y1="6" x2="16" y2="18"/><line x1="19" y1="6" x2="8" y2="18"/></svg><span class="spil">Hockey</span></div>
     <div class="spi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 18 Q12 9 16 18"/></svg><span class="spil">Tenis</span></div>
-    <div class="spi"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="10" transform="rotate(30 12 12)"/></svg><span class="spil">Fútbol Am.</span></div>
-    <div class="spi"><svg viewBox="0 0 24 24"><line x1="5" y1="6" x2="16" y2="18"/><line x1="19" y1="6" x2="8" y2="18"/></svg><span class="spil">Ice Ho...</span></div>
-    <div class="spi"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="3"/></svg><span class="spil">E-spo...</span></div>
-    <div class="sp-arr">›</div>
+    <div class="spi"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="3"/></svg><span class="spil">E-Sports</span></div>
+    <div style="display:flex;align-items:center;padding:0 6px;color:var(--t3);font-size:20px;cursor:pointer;">›</div>
   </div>
+  <!-- Featured cards -->
   <div class="fstrip">
     <div class="fc">
       <div class="fch"><div class="lp"><div class="lpd"></div>LIVE</div><span class="fclg">MLB</span><span class="fctm">13:05</span></div>
@@ -406,7 +349,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
         <div class="fctr"><svg class="jsy" viewBox="0 0 22 26"><rect width="22" height="26" rx="3" fill="#0a2d6e"/><rect x="7" y="0" width="8" height="26" fill="rgba(255,255,255,.12)"/></svg><span class="fctn">LA Dodgers</span><span class="fcsc">2</span></div>
         <div class="fctr"><svg class="jsy" viewBox="0 0 22 26"><rect width="22" height="26" rx="3" fill="#ab0003"/><rect x="8" y="0" width="6" height="26" fill="rgba(255,255,255,.1)"/></svg><span class="fctn">WAS Nationals</span><span class="fcsc">0</span></div>
       </div>
-      <div class="fco"><button class="fob sel"><span class="fov">-290</span><span class="fol">Dodgers</span></button><button class="fob"><span class="fov">+235</span><span class="fol">Nationals</span></button></div>
+      <div class="fco"><button class="fob sel"><span class="fov">-290</span><span class="fol">LA Dodgers</span></button><button class="fob"><span class="fov">+235</span><span class="fol">WAS Nationals</span></button></div>
     </div>
     <div class="fc">
       <div class="fch"><div class="lp"><div class="lpd"></div>LIVE</div><span class="fclg">MLB</span><span class="fctm">13:10</span></div>
@@ -433,6 +376,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <div class="fco"><button class="fob"><span class="fov">+433</span><span class="fol">Sporting</span></button><button class="fob"><span class="fov">-181</span><span class="fol">Arsenal</span></button></div>
     </div>
   </div>
+  <!-- Boosted Odds — no fill header -->
   <div class="secw">
     <div class="sech"><span class="seci">⚡</span><span class="sect">Probabilidades Aumentadas</span></div>
     <div class="bstrip">
@@ -442,6 +386,7 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <div class="bc"><div class="bch"><span class="bca">CA</span><span class="bct">CUOTAS MEJORADAS</span></div><div class="bcb"><div class="bcm">MLB · 06/04 · 16:10</div><div class="bcd"><strong>SD Padres</strong> Ganador<br>1er inning · 1×2<br>Más de 8.5 · Totales</div><div class="bcod"><span class="bco">3.00</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">3.33</span></div></div></div>
     </div>
   </div>
+  <!-- Live Now -->
   <div class="lvw">
     <div class="lvhdr"><div class="lvbadge"><div class="lpd"></div>En Vivo Ahora</div></div>
     <div class="stabs">
@@ -450,9 +395,10 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <div class="stb">Béisbol</div><div class="stb">Tenis</div><div class="stb">Hockey</div><div class="stb">Otros</div>
     </div>
   </div>
+  <!-- Column headers + match rows — AMERICAN ODDS, 3 columns -->
   <div class="chdr"><div>Partido</div><div>Moneyline</div><div>Spread</div><div>Total</div><div></div></div>
   <div class="mrow">
-    <div><div class="mrhdr"><span class="mrlp">LIVE 30'</span><span class="mrlg">National League Norte · Inglaterra</span></div>
+    <div><div class="mrhdr"><span class="mrlp">LIVE 30'</span><span class="mrlg">National League Norte · England</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#dc2626;">RAD</div><span class="mrtn">Radcliffe FC</span><span class="mrsc">1</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#1d4ed8;">CUR</div><span class="mrtn">Curzon Ashton FC</span><span class="mrsc">0</span></div>
     </div>
@@ -466,14 +412,13 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
       <div class="mrtr"><div class="tbdg" style="background:#7c3aed;">MIL</div><span class="mrtn">Millwall</span><span class="mrsc">1</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#0f766e;">NOR</div><span class="mrtn">Norwich City</span><span class="mrsc">2</span></div>
     </div>
-    <div class="oc"><button class="ob"><span class="obl">Millwall</span><span class="obv">+340</span></button><button class="ob"><span class="obl">Norwich</span><span class="obv">-160</span></button></div>
-    <div class="oc"><button class="ob"><span class="obl">-1.5</span><span class="obv">+120</span></button><button class="ob"><span class="obl">+1.5</span><span class="obv">-150</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">Millwall</span><span class="obv">+340</span></button><button class="ob"><span class="obl">Norwich</span><span class="obv">-180</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">+1.5</span><span class="obv">-150</span></button><button class="ob"><span class="obl">-1.5</span><span class="obv">+120</span></button></div>
     <div class="oc"><button class="ob"><span class="obl">O 2.5</span><span class="obv">-130</span></button><button class="ob"><span class="obl">U 2.5</span><span class="obv">+105</span></button></div>
     <div class="exp">›</div>
   </div>
   <div style="height:40px;"></div>
 </main>
-
 <aside class="rp">
   <div class="rpsc"><div class="rph"><span class="rpt">Cupón</span><span class="rpa">—</span></div><div class="bse"><div class="bsi"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><div class="bstit">Tu cupón está vacío</div><div class="bssub">Selecciona cuotas para comenzar</div></div><div class="rpiw"><input class="rpi" placeholder="Ingrese el código de res..."></div></div>
   <div class="rpsc"><div class="rph"><span class="rpt">Buscar Apuestas</span></div><div class="rpiw"><input class="rpi" placeholder="Bet Code..."></div></div>
@@ -487,22 +432,22 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
 </div>
 </div>
 
-<!-- ════════════════════════════════════════
-     PAGE 2: TOURNAMENT / LEAGUE PAGE (NBA)
-════════════════════════════════════════ -->
-<div class="page" id="pg-tournament">
+<!-- ════════════════════════════════
+     PAGE 2: TOURNAMENT / LEAGUE (NBA)
+     American odds, 3 columns: ML + Spread + Total
+════════════════════════════════ -->
+<div class="pg" id="pg-tournament">
 <div class="shell">
 <nav class="tnav">
-  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta"></div>
   <div class="nl on">Deportes</div><div class="nl">Casino</div><div class="nl">Casino en Vivo</div><div class="nl">Promociones</div>
-  <div class="nsp"></div><button class="bi">Iniciar Sesión</button><button class="br">Registrarse</button>
+  <div class="nsp"></div><button class="ni">Iniciar Sesión</button><button class="nr">Registrarse</button>
 </nav>
 <aside class="sb">
   <div class="sbq"><div class="sqb lv"><div class="ld"></div>EN VIVO</div><div class="sqb">Buscar</div><div class="sqb">A–Z</div></div>
-  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-minus">▾</span></div>
-  <div class="sbh" style="margin-top:1px;"><span>Top Leagues</span><div class="sbh-r"><span class="sbh-minus">—</span></div></div>
+  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-x">▾</span></div>
+  <div class="sbh" style="margin-top:1px;"><span>Top Leagues</span><div class="sbh-r"><span class="sbh-x">—</span></div></div>
   <div class="sbr on"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#e85d26"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 2.8 Q9 9 5.5 15.2M12.5 2.8 Q9 9 12.5 15.2"/><line x1="1.5" y1="9" x2="16.5" y2="9"/></svg></div><span class="sbn">NBA</span><span class="slv">12</span></div>
-  <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">WNBA</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 5 Q6.5 9 5.5 13M12.5 5 Q11.5 9 12.5 13"/></svg></div><span class="sbn">MLB</span><span class="slv">9</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><polygon points="9,5.5 11.5,8 10.5,11.5 7.5,11.5 6.5,8"/></svg></div><span class="sbn">UEFA Champions</span><span class="slv">3</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">Premier League</span></div>
@@ -511,92 +456,72 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">Serie A</span><span class="slv">4</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><line x1="3.5" y1="4.5" x2="12" y2="13.5"/><line x1="14.5" y1="4.5" x2="6" y2="13.5"/></svg></div><span class="sbn">NHL</span></div>
 </aside>
-
 <main style="overflow-y:auto;min-width:0;">
-  <!-- Breadcrumb -->
-  <div class="bcrumb">
-    <span class="bcr-item">Basketball</span><span class="bcr-sep">›</span>
-    <span class="bcr-item">USA</span><span class="bcr-sep">›</span>
-    <span class="bcr-active">NBA</span>
+  <div class="bcrumb"><span class="bcri">Basketball</span><span class="bcrs">›</span><span class="bcri">USA</span><span class="bcrs">›</span><span class="bcra">NBA</span></div>
+  <div class="ptabs"><div class="ptab on">Match odds</div><div class="ptab">Outrights</div><div class="ptab">Boosted Odds</div></div>
+  <div class="frow">
+    <button class="fpill on">By League</button><button class="fpill off">By Time</button>
+    <div style="width:1px;height:18px;background:var(--b1);margin:0 2px;"></div>
+    <button class="dpill on">All</button><button class="dpill off">Mon, 06/04</button><button class="dpill off">Tue, 07/04</button>
+    <div style="width:1px;height:18px;background:var(--b1);margin:0 2px;"></div>
+    <button class="ppill on">All</button><button class="ppill off">Main</button><button class="ppill off">1st Half</button><button class="ppill off">2nd Half</button>
   </div>
-  <!-- Page tabs: plain text, active = RED underline (NOT red fill) -->
-  <div class="ptabs">
-    <div class="ptab on">Match odds</div>
-    <div class="ptab">Outrights</div>
-    <div class="ptab">Boosted Odds</div>
-  </div>
-  <!-- Filter row -->
-  <div class="frow" style="gap:6px;flex-wrap:wrap;">
-    <button class="fpill on">By League</button>
-    <button class="fpill off">By Time</button>
-    <div style="width:1px;height:20px;background:var(--b1);margin:0 4px;"></div>
-    <button class="dpill on">All</button>
-    <button class="dpill off">Mon, 06/04</button>
-    <button class="dpill off">Tue, 07/04</button>
-    <div style="width:1px;height:20px;background:var(--b1);margin:0 4px;"></div>
-    <button class="ppill on">All</button>
-    <button class="ppill off">Main</button>
-    <button class="ppill off">1st Half</button>
-    <button class="ppill off">2nd Half</button>
-  </div>
-  <!-- Market selector: active = RED, reduced to only THIS row uses red -->
   <div class="mktrow">
-    <button class="mktbtn on">Winner</button>
-    <button class="mktbtn off">Spread</button>
-    <button class="mktbtn off">Total</button>
-    <button class="mktbtn off">Winning margin (incl. OT)</button>
-    <button class="mktbtn off" style="margin-left:auto;">View all markets</button>
+    <button class="mktbtn on">Winner</button><button class="mktbtn off">Spread</button><button class="mktbtn off">Total</button>
+    <button class="mktbtn off">Winning margin</button><button class="mktbtn off" style="margin-left:auto;">View all markets</button>
   </div>
-  <!-- League group header — NO red fill, just dark card + text -->
+  <!-- League group header — dark card, NO red fill -->
   <div class="lghdr">
-    <span class="lghdr-star">☆</span>
+    <span style="color:var(--t3);font-size:12px;">☆</span>
     <div style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;"></div>
     <span class="lghdr-name">NBA · USA</span>
     <div class="lghdr-r"><span class="lghdr-bb">BB</span><span style="color:var(--t3);font-size:14px;cursor:pointer;">—</span></div>
   </div>
-  <!-- Match rows on tournament page: team name + single odds col (Winner market) -->
-  <div class="mrow" style="grid-template-columns:1fr 180px 30px;">
-    <div>
-      <div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 19:00</span><span style="margin-left:auto;display:flex;align-items:center;gap:4px;"><span style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;display:inline-block;"></span><span class="mrlg">NBA · USA</span></span><span style="background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);margin-left:6px;">LIVE</span></div>
+  <!-- Column headers — ML + Spread + Total, American -->
+  <div class="chdr"><div>Partido</div><div>Moneyline</div><div>Spread</div><div>Total</div><div></div></div>
+  <!-- Match rows: AMERICAN ODDS, team names as labels, 3 columns -->
+  <div class="mrow">
+    <div><div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 19:00</span><span style="margin-left:auto;background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);">LIVE</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#1a56db;">NYK</div><span class="mrtn">NY Knicks</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#dc2626;">ATL</div><span class="mrtn">ATL Hawks</span></div>
     </div>
-    <div class="oc" style="grid-column:span 1;">
-      <button class="ob"><span class="obl">NY Knicks</span><span class="obv">2.05</span></button>
-      <button class="ob"><span class="obl">ATL Hawks</span><span class="obv">1.80</span></button>
-    </div>
+    <div class="oc"><button class="ob"><span class="obl">NY Knicks</span><span class="obv">+105</span></button><button class="ob"><span class="obl">ATL Hawks</span><span class="obv">-121</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">NYK +1.5</span><span class="obv">-108</span></button><button class="ob"><span class="obl">ATL -1.5</span><span class="obv">-112</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">O 229</span><span class="obv">-110</span></button><button class="ob"><span class="obl">U 229</span><span class="obv">-110</span></button></div>
     <div class="exp">›</div>
   </div>
-  <div class="mrow" style="grid-template-columns:1fr 180px 30px;">
-    <div>
-      <div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 19:00</span><span style="margin-left:auto;display:flex;align-items:center;gap:4px;"><span style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;display:inline-block;"></span><span class="mrlg">NBA · USA</span></span><span style="background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);margin-left:6px;">LIVE</span></div>
+  <div class="mrow">
+    <div><div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 19:00</span><span style="margin-left:auto;background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);">LIVE</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#006bb6;">DET</div><span class="mrtn">DET Pistons</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#0077c0;">ORL</div><span class="mrtn">ORL Magic</span></div>
     </div>
-    <div class="oc"><button class="ob"><span class="obl">DET Pistons</span><span class="obv">1.62</span></button><button class="ob"><span class="obl">ORL Magic</span><span class="obv">2.35</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">DET Pistons</span><span class="obv">-164</span></button><button class="ob"><span class="obl">ORL Magic</span><span class="obv">+135</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">DET -2.5</span><span class="obv">-110</span></button><button class="ob"><span class="obl">ORL +2.5</span><span class="obv">-110</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">O 213</span><span class="obv">-108</span></button><button class="ob"><span class="obl">U 213</span><span class="obv">-112</span></button></div>
     <div class="exp">›</div>
   </div>
-  <div class="mrow" style="grid-template-columns:1fr 180px 30px;">
-    <div>
-      <div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 20:00</span><span style="margin-left:auto;display:flex;align-items:center;gap:4px;"><span style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;display:inline-block;"></span><span class="mrlg">NBA · USA</span></span><span style="background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);margin-left:6px;">LIVE</span></div>
+  <div class="mrow">
+    <div><div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 20:00</span><span style="margin-left:auto;background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);">LIVE</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#860038;">CLE</div><span class="mrtn">CLE Cavaliers</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#5d76a9;">MEM</div><span class="mrtn">MEM Grizzlies</span></div>
     </div>
-    <div class="oc"><button class="ob"><span class="obl">CLE Cavaliers</span><span class="obv">1.10</span></button><button class="ob"><span class="obl">MEM Grizzlies</span><span class="obv">7.50</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">CLE Cavaliers</span><span class="obv">-950</span></button><button class="ob"><span class="obl">MEM Grizzlies</span><span class="obv">+650</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">CLE -12.5</span><span class="obv">-110</span></button><button class="ob"><span class="obl">MEM +12.5</span><span class="obv">-110</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">O 218</span><span class="obv">-110</span></button><button class="ob"><span class="obl">U 218</span><span class="obv">-110</span></button></div>
     <div class="exp">›</div>
   </div>
-  <div class="mrow" style="grid-template-columns:1fr 180px 30px;">
-    <div>
-      <div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 20:00</span><span style="margin-left:auto;display:flex;align-items:center;gap:4px;"><span style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;display:inline-block;"></span><span class="mrlg">NBA · USA</span></span><span style="background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);margin-left:6px;">LIVE</span></div>
+  <div class="mrow">
+    <div><div class="mrhdr"><span style="background:var(--el);color:var(--t3);font-size:8px;padding:1px 5px;border-radius:3px;font-weight:600;">BB</span><span class="mrlg" style="margin-left:4px;">06/04 · 20:00</span><span style="margin-left:auto;background:var(--el);color:var(--t2);font-size:8px;padding:1px 5px;border-radius:2px;border:0.5px solid var(--b2);">LIVE</span></div>
       <div class="mrtr"><div class="tbdg" style="background:#006bb6;">PHI</div><span class="mrtn">PHI 76ers</span></div>
-      <div class="mrtr"><div class="tbdg" style="background:#c4ced4;">SA</div><span class="mrtn">SA Spurs</span></div>
+      <div class="mrtr"><div class="tbdg" style="background:#c4ced4;color:#333;">SA</div><span class="mrtn">SA Spurs</span></div>
     </div>
-    <div class="oc"><button class="ob"><span class="obl">PHI 76ers</span><span class="obv">4.25</span></button><button class="ob sel"><span class="obl">SA Spurs</span><span class="obv">1.23</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">PHI 76ers</span><span class="obv">+275</span></button><button class="ob sel"><span class="obl">SA Spurs</span><span class="obv">-360</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">PHI +6.5</span><span class="obv">-110</span></button><button class="ob"><span class="obl">SA -6.5</span><span class="obv">-110</span></button></div>
+    <div class="oc"><button class="ob"><span class="obl">O 222</span><span class="obv">-108</span></button><button class="ob"><span class="obl">U 222</span><span class="obv">-112</span></button></div>
     <div class="exp">›</div>
   </div>
   <div style="height:40px;"></div>
 </main>
-
 <aside class="rp">
   <div class="rpsc"><div class="rph"><span class="rpt">Fast Code</span><span class="rpa">?</span></div><div class="rpiw"><input class="rpi" placeholder="Enter fast code..."><div style="display:flex;align-items:center;gap:6px;padding:4px 0;font-size:11px;color:var(--t3);"><input type="checkbox" style="accent-color:var(--red);width:12px;height:12px;"> Use rapid mode</div></div></div>
   <div class="rpsc"><div class="rph"><span class="rpt">Search Bets</span></div><div class="rpiw" style="display:flex;gap:6px;"><select style="background:var(--el);border:1px solid var(--b2);border-radius:5px;padding:7px 8px;font-size:12px;color:var(--t2);font-family:inherit;cursor:pointer;flex-shrink:0;"><option>Bet Code</option></select><input class="rpi" placeholder="Enter Booking Code..."></div></div>
@@ -604,164 +529,94 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
   <div class="rpsc"><div class="rph"><span class="rpt">Popular Bets</span><span class="rpa">—</span></div>
     <div class="pop"><div class="popj"><div class="popbdg" style="background:#1a56db;">NYK</div><div class="popbdg" style="background:#dc2626;">ATL</div></div><div class="popi"><div class="popm">NY Knicks @ ATL Hawks</div><div class="pops">NY Knicks</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">+105</div></div>
     <div class="pop"><div class="popj"><div class="popbdg" style="background:#860038;">CLE</div><div class="popbdg" style="background:#5d76a9;">MEM</div></div><div class="popi"><div class="popm">CLE Cavaliers vs MEM Grizzlies</div><div class="pops">CLE Cavaliers</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">-950</div></div>
-    <div class="pop"><div class="popj"><div class="popbdg" style="background:#006bb6;">PHI</div><div class="popbdg" style="background:#c4ced4;color:#333;">SA</div></div><div class="popi"><div class="popm">PHI 76ers vs SA Spurs</div><div class="pops">SA Spurs</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">1.23</div></div>
   </div>
 </aside>
 </div>
 </div>
 
-<!-- ════════════════════════════════════════
-     PAGE 3: GAME / EVENT PAGE (NYK @ ATL)
-════════════════════════════════════════ -->
-<div class="page" id="pg-event">
+<!-- ════════════════════════════════
+     PAGE 3: GAME / EVENT (NYK @ ATL)
+     Team names only, American odds throughout
+════════════════════════════════ -->
+<div class="pg" id="pg-event">
 <div class="shell">
 <nav class="tnav">
-  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta" style="height:24px;width:auto;display:block;"></div>
+  <div class="logo"><img src="https://res.cloudinary.com/dy32lkjix/image/upload/v1775496120/96x25_APPUESTA_LOGO_3_mw1exm.png" alt="Appuesta"></div>
   <div class="nl on">Deportes</div><div class="nl">Casino</div><div class="nl">Casino en Vivo</div><div class="nl">Promociones</div>
-  <div class="nsp"></div><button class="bi">Iniciar Sesión</button><button class="br">Registrarse</button>
+  <div class="nsp"></div><button class="ni">Iniciar Sesión</button><button class="nr">Registrarse</button>
 </nav>
 <aside class="sb">
   <div class="sbq"><div class="sqb lv"><div class="ld"></div>EN VIVO</div><div class="sqb">Buscar</div></div>
-  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-minus">▾</span></div>
-  <div class="sbh" style="margin-top:1px;"><span>Top Leagues</span><div class="sbh-r"><span class="sbh-minus">—</span></div></div>
+  <div class="sbh"><span>⭐ Favoritos</span><span class="sbh-x">▾</span></div>
+  <div class="sbh" style="margin-top:1px;"><span>Top Leagues</span><div class="sbh-r"><span class="sbh-x">—</span></div></div>
   <div class="sbr on"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#e85d26"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 2.8 Q9 9 5.5 15.2M12.5 2.8 Q9 9 12.5 15.2"/><line x1="1.5" y1="9" x2="16.5" y2="9"/></svg></div><span class="sbn">NBA</span><span class="slv">12</span></div>
-  <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">WNBA</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><path d="M5.5 5 Q6.5 9 5.5 13M12.5 5 Q11.5 9 12.5 13"/></svg></div><span class="sbn">MLB</span><span class="slv">9</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/><polygon points="9,5.5 11.5,8 10.5,11.5 7.5,11.5 6.5,8"/></svg></div><span class="sbn">UEFA Champions</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">Premier League</span></div>
   <div class="sbr"><div class="sbi"><svg viewBox="0 0 18 18" stroke="#9ca3af"><circle cx="9" cy="9" r="7.5"/></svg></div><span class="sbn">La Liga</span></div>
 </aside>
-
 <main style="overflow-y:auto;min-width:0;">
-  <!-- Breadcrumb -->
-  <div class="bcrumb">
-    <span class="bcr-item">Basketball</span><span class="bcr-sep">›</span>
-    <span class="bcr-item">USA</span><span class="bcr-sep">›</span>
-    <span class="bcr-item">NBA</span><span class="bcr-sep">›</span>
-    <span class="bcr-active">NY Knicks @ ATL Hawks</span>
-  </div>
-  <!-- Scoreboard header -->
+  <div class="bcrumb"><span class="bcri">Basketball</span><span class="bcrs">›</span><span class="bcri">USA</span><span class="bcrs">›</span><span class="bcri">NBA</span><span class="bcrs">›</span><span class="bcra">NY Knicks @ ATL Hawks</span></div>
+  <!-- Scoreboard -->
   <div class="scoreboard">
-    <div class="sb-league">
-      <div style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;flex-shrink:0;"></div>
-      NBA, Regular Season
-      <span style="margin-left:auto;font-size:11px;color:var(--t3);">06/04/2026 19:00</span>
-    </div>
-    <div class="sb-grid-hdr">
-      <div style="color:var(--t2);font-size:11px;">Not started</div>
-      <div class="sb-hc">1</div><div class="sb-hc">2</div>
-      <div class="sb-hc">3</div><div class="sb-hc">4</div>
-      <div class="sb-hc" style="font-weight:700;">R</div>
-    </div>
-    <div class="sb-teamrow">
-      <div class="sb-team-badge" style="background:#1a56db;">NYK</div>
-      <span class="sb-teamname">New York Knicks</span>
-      <div class="sb-cell">—</div><div class="sb-cell">—</div>
-      <div class="sb-cell">—</div><div class="sb-cell">—</div>
-      <div class="sb-result">—</div>
-    </div>
-    <div class="sb-teamrow">
-      <div class="sb-team-badge" style="background:#dc2626;">ATL</div>
-      <span class="sb-teamname">Atlanta Hawks</span>
-      <div class="sb-cell">—</div><div class="sb-cell">—</div>
-      <div class="sb-cell">—</div><div class="sb-cell">—</div>
-      <div class="sb-result">—</div>
-    </div>
+    <div class="sb-league"><div style="width:16px;height:12px;background:#1a3a7e;border-radius:2px;flex-shrink:0;"></div>NBA, Regular Season<span style="margin-left:auto;font-size:11px;color:var(--t3);">06/04/2026 19:00</span></div>
+    <div class="sb-ghdr"><div style="color:var(--t2);font-size:11px;">Not started</div><div class="sb-hc">1</div><div class="sb-hc">2</div><div class="sb-hc">3</div><div class="sb-hc">4</div><div class="sb-hc" style="font-weight:700;">R</div></div>
+    <div class="sb-trow"><div class="sb-tbdg" style="background:#1a56db;">NYK</div><span class="sb-tn">New York Knicks</span><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-r">—</div></div>
+    <div class="sb-trow"><div class="sb-tbdg" style="background:#dc2626;">ATL</div><span class="sb-tn">Atlanta Hawks</span><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-c">—</div><div class="sb-r">—</div></div>
   </div>
-  <!-- Market tabs: All / Main / Bet Builder... active = RED UNDERLINE only -->
+  <!-- Market tabs — active = red underline only -->
   <div class="etabs">
-    <div class="etab" style="padding-left:10px;">
-      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:middle;margin-right:4px;"><circle cx="5.5" cy="5.5" r="4"/><line x1="8.5" y1="8.5" x2="12" y2="12"/></svg>
-    </div>
-    <div class="etab">All</div>
-    <div class="etab on">Main</div>
-    <div class="etab">Bet Builder</div>
-    <div class="etab">Bet Builder Pack</div>
-    <div class="etab">Player Specials</div>
-    <div class="etab">Opening Plays</div>
-    <div class="etab">Game Props</div>
-    <div class="etab">Team Props</div>
-    <div class="etab">›</div>
+    <div class="etab" style="padding-left:10px;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:middle;"><circle cx="5.5" cy="5.5" r="4"/><line x1="8.5" y1="8.5" x2="12" y2="12"/></svg></div>
+    <div class="etab">All</div><div class="etab on">Main</div><div class="etab">Bet Builder</div>
+    <div class="etab">Player Specials</div><div class="etab">Opening Plays</div><div class="etab">Game Props</div><div class="etab">Team Props</div><div class="etab">›</div>
   </div>
-
-  <!-- Winner market -->
+  <!-- Winner market — team names only, American odds, NO "2"/"1" position numbers -->
   <div class="mktsec">
-    <div class="mktsec-hdr">
-      <span class="mktsec-star">☆</span>
-      <span class="mktsec-title">Winner (incl. OT)</span>
-      <span class="mktsec-minus">—</span>
-    </div>
+    <div class="mktsec-hdr"><span style="color:var(--t3);font-size:12px;">☆</span><span class="mktsec-t">Winner (incl. OT)</span><span class="mktsec-x">—</span></div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">NY Knicks</span><span class="ob2-val">+105</span></button>
-      <button class="ob2 sel"><span class="ob2-lbl">ATL Hawks</span><span class="ob2-val">-121</span></button>
+      <button class="ob2"><span class="ob2-l">NY Knicks</span><span class="ob2-v">+105</span></button>
+      <button class="ob2 sel"><span class="ob2-l">ATL Hawks</span><span class="ob2-v">-121</span></button>
     </div>
   </div>
-
-  <!-- Boosted Odds section — no red bar header, plain text -->
+  <!-- Boosted Odds -->
   <div class="secw" style="padding-top:14px;">
     <div class="sech"><span class="seci">⚡</span><span class="sect">Boosted Odds</span></div>
     <div class="bstrip">
-      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>1 (-1.5)</strong> - Spread (incl. OT)<br>Over 229.5 - Total (incl. OT)<br>CJ McCollum (ATL) Over 17.5 - Points</div><div class="bcod g"><span class="bco">5.00</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">5.75</span></div></div></div>
-      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>1</strong> - Winner (incl. OT)<br>Karl-Anthony Towns (NYK) under 19.5<br>Jalen Brunson (NYK) under 7.5 - Assists</div><div class="bcod"><span class="bco">4.25</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">4.57</span></div></div></div>
-      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>2</strong> - Winner (incl. OT)<br>Over 114.5 - 1 Total points (incl. OT)<br>Karl-Anthony Towns (NYK) under 19.5</div><div class="bcod"><span class="bco">12.00</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">13.10</span></div></div></div>
+      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>ATL Hawks -1.5</strong> - Spread (incl. OT)<br>Over 229.5 - Total (incl. OT)<br>CJ McCollum Over 17.5 pts</div><div class="bcod g"><span class="bco">+500</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">+575</span></div></div></div>
+      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>NY Knicks</strong> - Winner (incl. OT)<br>K-A Towns under 19.5 pts<br>J. Brunson under 7.5 assists</div><div class="bcod"><span class="bco">+425</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">+457</span></div></div></div>
+      <div class="bc"><div class="bch"><span style="background:var(--el);color:var(--t3);font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">BB</span><span class="bct">BOOSTED ODDS</span></div><div class="bcb"><div class="bcm">NBA · 06/04/2026</div><div class="bcd"><strong>ATL Hawks</strong> - Winner (incl. OT)<br>Over 114.5 total pts (incl. OT)<br>K-A Towns under 19.5 pts</div><div class="bcod"><span class="bco">+1200</span><span class="bcar">&rsaquo;&rsaquo;</span><span class="bcnv">+1310</span></div></div></div>
     </div>
   </div>
-
-  <!-- Spread market -->
+  <!-- Spread market — team names, American odds -->
   <div class="mktsec" style="margin-top:4px;">
-    <div class="mktsec-hdr">
-      <span class="mktsec-star">☆</span>
-      <span class="mktsec-title">Spread (incl. OT)</span>
-      <div style="display:flex;gap:5px;align-items:center;margin-left:auto;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:16px;"><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div></div>
-        <span class="mktsec-minus">—</span>
-      </div>
-    </div>
+    <div class="mktsec-hdr"><span style="color:var(--t3);font-size:12px;">☆</span><span class="mktsec-t">Spread (incl. OT)</span><span class="mktsec-x">—</span></div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">NY Knicks +1.5</span><span class="ob2-val">-108</span></button>
-      <button class="ob2"><span class="ob2-lbl">ATL Hawks -1.5</span><span class="ob2-val">-112</span></button>
+      <button class="ob2"><span class="ob2-l">NY Knicks +1.5</span><span class="ob2-v">-108</span></button>
+      <button class="ob2"><span class="ob2-l">ATL Hawks -1.5</span><span class="ob2-v">-112</span></button>
     </div>
-    <!-- Slider — kept as-is, it's a unique Altenar feature -->
     <div style="padding:8px 14px 14px;">
       <div style="display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--red);">-1.5</div>
-      <div style="position:relative;height:4px;background:var(--el);border-radius:2px;">
-        <div style="position:absolute;left:0;right:50%;height:100%;background:var(--red);border-radius:2px;"></div>
-        <div style="position:absolute;left:50%;transform:translateX(-50%);top:-6px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--card);"></div>
-      </div>
+      <div style="position:relative;height:4px;background:var(--el);border-radius:2px;"><div style="position:absolute;left:0;right:50%;height:100%;background:var(--red);border-radius:2px;"></div><div style="position:absolute;left:50%;transform:translateX(-50%);top:-6px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--card);"></div></div>
     </div>
   </div>
-
-  <!-- Total market -->
+  <!-- Total market — American odds -->
   <div class="mktsec" style="margin-top:4px;">
-    <div class="mktsec-hdr">
-      <span class="mktsec-star">☆</span>
-      <span class="mktsec-title">Total (incl. OT)</span>
-      <div style="display:flex;gap:5px;align-items:center;margin-left:auto;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;width:22px;height:16px;"><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div><div style="background:var(--el);border-radius:1px;"></div></div>
-        <span class="mktsec-minus">—</span>
-      </div>
-    </div>
+    <div class="mktsec-hdr"><span style="color:var(--t3);font-size:12px;">☆</span><span class="mktsec-t">Total (incl. OT)</span><span class="mktsec-x">—</span></div>
     <div class="odds2">
-      <button class="ob2"><span class="ob2-lbl">Over 229</span><span class="ob2-val">-110</span></button>
-      <button class="ob2"><span class="ob2-lbl">Under 229</span><span class="ob2-val">-110</span></button>
+      <button class="ob2"><span class="ob2-l">Over 229</span><span class="ob2-v">-110</span></button>
+      <button class="ob2"><span class="ob2-l">Under 229</span><span class="ob2-v">-110</span></button>
     </div>
     <div style="padding:8px 14px 14px;">
       <div style="display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--red);">229</div>
-      <div style="position:relative;height:4px;background:var(--el);border-radius:2px;">
-        <div style="position:absolute;left:0;right:50%;height:100%;background:var(--red);border-radius:2px;"></div>
-        <div style="position:absolute;left:50%;transform:translateX(-50%);top:-6px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--card);"></div>
-      </div>
+      <div style="position:relative;height:4px;background:var(--el);border-radius:2px;"><div style="position:absolute;left:0;right:50%;height:100%;background:var(--red);border-radius:2px;"></div><div style="position:absolute;left:50%;transform:translateX(-50%);top:-6px;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid var(--card);"></div></div>
     </div>
   </div>
-
   <div style="height:40px;"></div>
 </main>
-
 <aside class="rp">
   <div class="rpsc"><div class="rph"><span class="rpt">Fast Code</span><span class="rpa">?</span></div><div class="rpiw"><input class="rpi" placeholder="Enter fast code..."></div></div>
   <div class="rpsc"><div class="rph"><span class="rpt">Search Bets</span></div><div class="rpiw" style="display:flex;gap:6px;"><select style="background:var(--el);border:1px solid var(--b2);border-radius:5px;padding:7px 8px;font-size:12px;color:var(--t2);font-family:inherit;cursor:pointer;flex-shrink:0;"><option>Bet Code</option></select><input class="rpi" placeholder="Enter Booking Code..."></div></div>
   <div class="rpsc"><div class="rph"><span class="rpt">Betslip</span><span class="rpa">—</span></div>
-    <!-- Shows a selection when odds button is selected -->
     <div style="padding:10px 14px;border-bottom:1px solid var(--b1);">
       <div style="background:var(--el);border-radius:6px;padding:10px;border:1px solid var(--b2);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
@@ -773,158 +628,135 @@ body.light .bc{box-shadow:0 1px 3px rgba(0,0,0,.06);}
           <input style="width:80px;background:var(--el2);border:1px solid var(--b2);border-radius:5px;padding:5px 8px;font-size:12px;color:var(--t1);font-family:inherit;text-align:right;" placeholder="Stake" value="10.00">
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--t3);">
-          <span>Potential return</span><span style="color:var(--t1);font-weight:600;">$18.00</span>
+          <span>Potential return</span><span style="color:var(--t1);font-weight:600;">$18.26</span>
         </div>
       </div>
       <button style="width:100%;margin-top:10px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;">Place Bet</button>
     </div>
   </div>
   <div class="rpsc"><div class="rph"><span class="rpt">Popular Bets</span><span class="rpa">—</span></div>
-    <div class="pop"><div class="popj"><div class="popbdg" style="background:#860038;">CLE</div><div class="popbdg" style="background:#5d76a9;">MEM</div></div><div class="popi"><div class="popm">CLE Cavaliers vs MEM Grizzlies</div><div class="pops">CLE Cavaliers</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">1.10</div></div>
-    <div class="pop"><div class="popj"><div class="popbdg" style="background:#006bb6;">PHI</div><div class="popbdg" style="background:#c4ced4;color:#333;">SA</div></div><div class="popi"><div class="popm">PHI 76ers vs SA Spurs</div><div class="pops">SA Spurs</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">1.23</div></div>
+    <div class="pop"><div class="popj"><div class="popbdg" style="background:#860038;">CLE</div><div class="popbdg" style="background:#5d76a9;">MEM</div></div><div class="popi"><div class="popm">CLE Cavaliers vs MEM Grizzlies</div><div class="pops">CLE Cavaliers</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">-950</div></div>
+    <div class="pop"><div class="popj"><div class="popbdg" style="background:#006bb6;">PHI</div><div class="popbdg" style="background:#c4ced4;color:#333;">SA</div></div><div class="popi"><div class="popm">PHI 76ers vs SA Spurs</div><div class="pops">SA Spurs</div><div class="popk">Ganador (incl. prórroga)</div></div><div class="popchip">-360</div></div>
   </div>
 </aside>
 </div>
 </div>
 
-<!-- ════════════════════════════════════════
+<!-- ════════════════════════════════
      PAGE 4: WRITTEN SPEC
-════════════════════════════════════════ -->
+════════════════════════════════ -->
 <div class="specpanel" id="pg-spec">
 <div class="spec-inner">
-  <h1>Sportsbook UI Specification</h1>
-  <div class="sub">Complete change log comparing the original Altenar preview to the proposed design. Every change is listed with the exact value before, the proposed value after, and the reference source that justifies it. Use this document to brief the Altenar/sportsbook development team.</div>
+  <h1>Appuesta — Sportsbook UI Specification</h1>
+  <p class="spec-sub">Complete change log: original Altenar preview vs proposed design. Every change includes the original value (red), proposed value (green), and the reference source. Share this document with the Altenar team alongside the mockup file.</p>
 
   <div class="spec-sec">
     <h2>1. Typography & Font Sizes</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original (preview)</th><th>Proposed</th><th>Source / Reason</th></tr>
-      <tr><td>Body / base font</td><td>System font (Arial/generic), appears ~14px rendered</td><td>Inter, 13px base. Tighter default tracking gives more breathing room per row without shrinking the actual number.</td><td>Inter optimized for UI at small sizes. All references (SuperBets, BDS) appear to use Inter or equivalent geometric sans.</td></tr>
-      <tr><td>Team names (match rows)</td><td>~14px, medium weight — appears large/zoomed-in</td><td>12px, weight 500. Denser information without feeling cramped because padding is increased.</td><td>SuperBets tournament page — team names read as 12px at reference screenshot scale.</td></tr>
-      <tr><td>League / meta text</td><td>~12px, same color as team names — low contrast</td><td>9px, color #606672 (muted). Creates visual hierarchy between match header and team names.</td><td>SuperBets live page — league text visibly smaller and muted vs team name.</td></tr>
-      <tr><td>Odds values</td><td>~13–14px, decimal format (1.78, 3.75)</td><td>12px in match rows, 14px in featured cards. American format (-290, +235). Monospaced character spacing with tabular-nums.</td><td>SuperBets.do (DR market operator, same Altenar platform) uses American format throughout.</td></tr>
-      <tr><td>Sidebar league names</td><td>~13px</td><td>12px, color #9da4ae. Reduces visual weight of the full list.</td><td>Brasil da Sorte league sidebar — 12px appears correct at 100% screen zoom.</td></tr>
-      <tr><td>Panel/section header labels</td><td>~13px — same as body text</td><td>11px, weight 700, ALL CAPS, letter-spacing 0.07em. Headers are labels, not content — smaller but bolder creates hierarchy without size.</td><td>SuperBets right panel headers — small uppercase label style confirmed.</td></tr>
-      <tr><td>Boosted card description</td><td>~11px, dark bg card (unreadable)</td><td>11px, on WHITE card bg (#ffffff). Text color #374151. Dramatically more readable.</td><td>White card on dark bg is the user-preferred version from previous mockup iteration.</td></tr>
-      <tr><td>Date bar tabs</td><td>~13px</td><td>12px, weight 500, muted until active (then red + 14px bold day number).</td><td>All references use this exact pattern — muted text + bold number.</td></tr>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Base font family</td><td>System font (Arial/generic)</td><td>Inter, all weights. Tighter tracking, better numeric rendering for odds.</td><td>All references appear to use Inter or equivalent geometric sans.</td></tr>
+    <tr><td>Team names (match rows)</td><td>~14px — feels zoomed in, rows cramped</td><td>12px, weight 500. Smaller but heavier than metadata below it.</td><td>SuperBets tournament page — team names read as 12px at 100% zoom.</td></tr>
+    <tr><td>League / metadata text</td><td>~12px, same color as team names</td><td>9px, color #606672. Visually subordinate to team names.</td><td>SuperBets — league text visibly smaller and muted.</td></tr>
+    <tr><td>Odds values (all pages)</td><td>~13px decimal format (1.78, 3.75...)</td><td>12–14px American format (-290, +235, -110). Tabular numerals.</td><td>SuperBets.do DR market — American format throughout, same Altenar platform.</td></tr>
+    <tr><td>Panel/section header labels</td><td>~13px, same weight as body</td><td>11px, weight 700, ALL CAPS, letter-spacing 0.07em. Smaller but bolder.</td><td>SuperBets right panel headers — small uppercase confirmed.</td></tr>
+    <tr><td>Date bar day number</td><td>Same size as day label</td><td>Day label 12px/500 muted. Day number 14px/700. Two visual weights in one element.</td><td>All references — bold number + muted label confirmed.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
     <h2>2. Spacing & Padding</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source / Reason</th></tr>
-      <tr><td>Sidebar league row height</td><td>~32px (very tight, creates chaotic list feel)</td><td>40px minimum height. Padding: 10px top/bottom, 14px left/right.</td><td>Brasil da Sorte sidebar rows measured at ~40px. Their spacious feel comes entirely from this padding increase, not font size.</td></tr>
-      <tr><td>Match row height (homepage/live)</td><td>~60–64px (tight, rows feel compressed)</td><td>~72px. Padding: 10px vertical, 12px horizontal. Two team rows with 6px between them.</td><td>SuperBets live page match rows measured at ~72px. BDS same.</td></tr>
-      <tr><td>Featured card internal padding</td><td>~6px internal</td><td>9px top header, 12px body sides, 10px odds section. Cards breathe.</td><td>SuperBets featured cards — visible padding between elements.</td></tr>
-      <tr><td>Odds button height</td><td>~28–30px (tiny, hard to tap)</td><td>36px (7px vertical padding). Min-width fills available column.</td><td>SuperBets odds buttons — tall enough to tap comfortably on mobile.</td></tr>
-      <tr><td>Right panel row height (Popular bets)</td><td>Empty in original preview</td><td>~48px per row. 10px vertical, 14px horizontal padding.</td><td>SuperBets Apuestas Populares panel — ~48px rows confirmed.</td></tr>
-      <tr><td>Sport icon bar row height</td><td>~80px (very tall, wasted space)</td><td>~54px total. Icon 22px + 5px gap + 11px label + 6px+6px vertical padding.</td><td>SuperBets sport icon bar measured at ~54px total height.</td></tr>
-      <tr><td>Between boosted cards</td><td>~6px gap, very tight</td><td>8px gap. Cards min-width 208px, max 224px.</td><td>SuperBets boosted cards — 8px gap confirmed.</td></tr>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Sidebar league row height</td><td>~32px — tight, chaotic list feel</td><td>40px min-height. Padding: 10px top/bottom, 14px left/right.</td><td>Brasil da Sorte sidebar rows ~40px. Their spacious feel comes from padding, not font size.</td></tr>
+    <tr><td>Match row height (live section)</td><td>~60px — compressed</td><td>~72px. Padding: 10px vertical, 12px horizontal. 6px between team rows.</td><td>SuperBets live match rows ~72px. Brasil da Sorte same.</td></tr>
+    <tr><td>Odds button height</td><td>~28px — hard to tap</td><td>36px (7px vertical padding). Fills available column width.</td><td>SuperBets odds buttons — tappable height confirmed.</td></tr>
+    <tr><td>Featured card internal padding</td><td>~6px</td><td>9px header, 12px body sides, 10px odds row. Cards breathe.</td><td>SuperBets featured cards.</td></tr>
+    <tr><td>Sport icon bar height</td><td>~80px (very tall)</td><td>~54px. Icon 22px + 5px gap + 11px label + 6+6px vertical padding.</td><td>SuperBets sport bar ~54px confirmed.</td></tr>
+    <tr><td>Boosted cards gap</td><td>~6px</td><td>8px. Min-width 208px, max 224px per card.</td><td>SuperBets boosted cards.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
-    <h2>3. Color & Hierarchy Changes</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original (red overuse)</th><th>Proposed</th><th>Source / Reason</th></tr>
-      <tr><td>"Favourites" header</td><td>Red fill (#e4002b bg)</td><td>Red fill (#e4002b bg) — KEEP. This is correct pattern.</td><td>Both SuperBets and BDS use brand-color fill on this header.</td></tr>
-      <tr><td>"Top Leagues" header</td><td>Red fill</td><td>Red fill — KEEP. Same reasoning.</td><td>SuperBets "LIGAS PRINCIPALES" = brand fill. BDS "PRINCIPAIS LI..." = brand fill.</td></tr>
-      <tr><td>Right panel headers (Fast code, Search bets, Betslip, Popular bets)</td><td>Red fill on ALL headers simultaneously = 4+ red bars stacked</td><td>Red fill — KEEP on all. The issue was never the headers themselves but competing red within content.</td><td>SuperBets: CUPÓN, Apuestas populares = green fill. BDS: same. Pattern is brand fill on panel headers. Our red replaces their green.</td></tr>
-      <tr><td>"Boosted Odds" section header bar</td><td>Full-width red fill bar spanning content area</td><td>REMOVED red fill bar. Changed to plain lightning icon ⚡ + text label only. No background.</td><td>SuperBets homepage "Probabilidades Aumentadas" = plain text + icon, NO background fill. This removes one major red element from the content area.</td></tr>
-      <tr><td>Boosted odds card background</td><td>Dark card (#26282B) on dark page — nearly invisible</td><td>WHITE card (#ffffff) on dark page. Shadow: 0 2px 8px rgba(0,0,0,0.4). Maximum contrast.</td><td>User explicitly preferred white card version. SuperBets game detail also shows white-bg content blocks on dark bg.</td></tr>
-      <tr><td>"NBA · USA" league group header (tournament page)</td><td>FULL RED FILL bar — very heavy, dominates the page</td><td>Dark card (#181c23) with star + flag + league name + BB badge. No color fill.</td><td>SuperBets tournament page: "NBA · Estados Unidos" row is dark card, NO red fill. Only text and icon.</td></tr>
-      <tr><td>Market type buttons (Winner/Spread/Total)</td><td>Active = red fill. Plus multiple other red elements on same screen = 10+ red simultaneously</td><td>Active = red fill on market button ONLY. All other filter pills (By League, All, Main) use red correctly but are smaller pills — visual priority restored.</td><td>SuperBets tournament page same pattern. Red on selected market = correct and maintained.</td></tr>
-      <tr><td>Odds button — unselected state</td><td>Dark (#26282B) bg, white text — low contrast vs card bg</td><td>Dark (#22262f) bg, white text. Same concept but with higher-contrast card bg underneath.</td><td>SuperBets game detail odds buttons — dark grey, no special color on values in unselected state.</td></tr>
-      <tr><td>Odds button — selected state</td><td>Original preview: WHITE bg with dark text (Altenar default). Some screens showed no selected state.</td><td>RED fill (#e4002b), white text. The white button in original was the Altenar default "selected nav" button, not an odds button. Changed to red fill for odds selection = clear and intentional action feedback.</td><td>SuperBets: selected odds = green fill (their brand). BDS: same. Brand color = selected state.</td></tr>
-      <tr><td>Background depth (dark mode)</td><td>#141516 / #1E1F21 / #26282B — ~5 luminance pts apart, indistinguishable on screen, everything looks flat</td><td>#0d0f12 / #181c23 / #22262f — ~12–15 luminance pts apart. Cards visibly elevate from page. Hierarchy restored without adding any color.</td><td>No single reference — this is a CSS calibration. Brasil da Sorte dark bg appears as ~#1a2035 (navy) which creates depth. Principle applied to your dark neutral palette.</td></tr>
-      <tr><td>Background depth (light mode)</td><td>#EDEDED page / cards also near-white — cards invisible on page</td><td>#eef0f4 page / #ffffff cards. Subtle but visible separation. Cards get box-shadow 0 1px 4px rgba(0,0,0,0.07).</td><td>Altenar light preview screenshots (user Images 1, 4, 6) show white cards on off-white page bg.</td></tr>
+    <h2>3. Color — Red Usage</h2>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Sidebar headers (Favourites, Top Leagues)</td><td>Red fill</td><td>Red fill — KEPT. V2 toggle changes to #2a2f3a grey.</td><td>SuperBets + Brasil da Sorte both use brand fill on these headers.</td></tr>
+    <tr><td>Right panel headers (Cupón, Buscar, Betslip, Popular bets)</td><td>Red fill — 4 stacked red bars</td><td>Red fill — KEPT. V2 toggle changes to #2a2f3a grey. Headers are correct per refs, the issue was competing content.</td><td>SuperBets: CUPÓN, Apuestas populares = green fill. BDS same.</td></tr>
+    <tr><td>"Boosted Odds" section header bar</td><td>Full-width red fill bar in content area</td><td>REMOVED fill. Lightning icon ⚡ + plain text. No background.</td><td>SuperBets homepage "Probabilidades Aumentadas" = plain text + icon confirmed.</td></tr>
+    <tr><td>"NBA · USA" league group header</td><td>Full red fill bar</td><td>Dark card (#181c23). Star + flag + name + BB badge. Zero fill.</td><td>SuperBets tournament "NBA · Estados Unidos" = dark card confirmed.</td></tr>
+    <tr><td>Odds button — unselected</td><td>#26282B bg — near-invisible vs card</td><td>#22262f bg on #181c23 card — 12pt luminance difference, cards visibly elevated.</td><td>SuperBets game detail dark grey buttons confirmed.</td></tr>
+    <tr><td>Odds button — selected</td><td>WHITE bg, dark text (Altenar default) — no brand signal</td><td>RED fill (#e4002b), white text. Brand color = selected action.</td><td>SuperBets: selected = green (brand). BDS same. Pattern confirmed.</td></tr>
+    <tr><td>Background layers (dark)</td><td>#141516 / #1E1F21 / #26282B — ~5pt luminance apart, flat on screen</td><td>#0d0f12 / #181c23 / #22262f — ~12–15pt apart. Cards visibly lift from page.</td><td>CSS calibration. Brasil da Sorte dark bg ~#1a2035 creates visible depth.</td></tr>
+    <tr><td>Background layers (light)</td><td>Near-white page / near-white cards — invisible separation</td><td>#eef0f4 page / #ffffff cards / shadow 0 1px 4px rgba(0,0,0,0.07).</td><td>Altenar light preview screenshots.</td></tr>
+    <tr><td>V2 Grey mode (toggle)</td><td>N/A</td><td>All section/panel headers switch to #2a2f3a (dark) / #53565a (light). Red then reserved exclusively for: LIVE badge, selected odds, active pills, Place Bet CTA.</td><td>User request — reduces total red by 6 more elements.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
     <h2>4. Sport Icon Bar</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
-      <tr><td>Icon container style</td><td>Circle border around each icon (30px diameter outlined circle)</td><td>NO circle border. Plain icon on transparent bg. Subtle hover: background fill var(--el). Active: icon stroke changes to red, label turns red.</td><td>SuperBets homepage sport bar — plain icons, no circles confirmed from screenshot.</td></tr>
-      <tr><td>Icon size</td><td>~16px inside 30px circle</td><td>22px icon, no container. Fills more of the bar height naturally.</td><td>SuperBets sport icons appear ~22px.</td></tr>
-      <tr><td>Label text</td><td>Truncated "Balon...", "Fútbol..." with ellipsis</td><td>Full label where space allows. Truncated only when genuinely necessary (e.g., "Ice Ho..." for Ice Hockey).</td><td>SuperBets shows full "Baloncesto", "Béisbol", "Fútbol" — only truncates very long labels.</td></tr>
-      <tr><td>Active state</td><td>No visible active state differentiation</td><td>Active icon stroke = var(--red). Active label = red, weight 600. Subtle background var(--rdim) (red at 12% opacity).</td><td>Subtle active indication consistent with all refs. Not a heavy pill shape.</td></tr>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Icon container</td><td>30px outlined circle border around each icon</td><td>No container. Plain icon on transparent bg. Hover = subtle bg fill.</td><td>SuperBets sport bar — no circles confirmed.</td></tr>
+    <tr><td>Icon size</td><td>~16px inside 30px circle</td><td>22px, no container.</td><td>SuperBets icons ~22px.</td></tr>
+    <tr><td>Labels</td><td>Truncated "Balon...", "Fútbol..."</td><td>Full label. Truncated only when genuinely long.</td><td>SuperBets shows "Baloncesto", "Béisbol", "Fútbol" in full.</td></tr>
+    <tr><td>Active state</td><td>No visible differentiation</td><td>Icon stroke = red. Label = red/600. Background = red at 12% opacity.</td><td>Subtle active consistent with refs.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
-    <h2>5. Live Now Sport Tabs</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
-      <tr><td>Tab shape</td><td>Plain text tabs with icon, slight outline</td><td>Pill shape (border-radius: 20px). Inactive: var(--el) bg. Active: var(--red) bg, white text.</td><td>Brasil da Sorte "Ao vivo agora" section — green pill tabs with icon + label confirmed in screenshot Image 2.</td></tr>
-      <tr><td>Active pill color</td><td>White outline / light style</td><td>Red fill (#e4002b). This is one of the 4 approved uses of red.</td><td>BDS uses brand green for active sport tab. Our red replaces their green.</td></tr>
+    <h2>5. Tournament / League Page</h2>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Odds format</td><td>Decimal only (1.78, 3.75...) — single odds column per team</td><td>American format. Three columns: Moneyline / Spread / Total. All American.</td><td>SuperBets NBA tournament page confirmed.</td></tr>
+    <tr><td>Odds button label</td><td>Decimal value only, no team name</td><td>Team name as label (left) + American odds (right) per button.</td><td>SuperBets "NY Knicks +105" / "ATL Hawks -121" layout confirmed.</td></tr>
+    <tr><td>League group header</td><td>Full red fill bar</td><td>Dark card + star + flag + name. No fill.</td><td>SuperBets "NBA · Estados Unidos" row confirmed.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
-    <h2>6. Tournament/League Page — Specific Changes</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
-      <tr><td>"NBA · USA" league group header</td><td>Full red fill bar — visually identical weight to all other red headers. Screen has 10+ red elements.</td><td>Dark card (#181c23). Star icon left. Flag + league name. BB badge + collapse icon right. Zero color fill.</td><td>SuperBets NBA page "NBA · Estados Unidos" row — dark card, no fill, confirmed.</td></tr>
-      <tr><td>Market selector (Winner/Spread/Total) — active</td><td>Red fill (same weight as all other red on page)</td><td>Red fill — maintained. But surrounding elements reduced so this red stands out more clearly.</td><td>Altenar default pattern. SuperBets uses same approach.</td></tr>
-      <tr><td>Filter pills (By League, All, Main)</td><td>Red fill same weight as everything else</td><td>Red fill maintained but styled as smaller pills (not full-width buttons) — less visual mass.</td><td>SuperBets: "Por liga" active = green pill. Same concept.</td></tr>
-      <tr><td>Match row odds (tournament page)</td><td>One large grey box per team, decimal value only</td><td>American format. Two-column layout (team name label + odds value per row). Clear button height 36px.</td><td>SuperBets NBA tournament page — confirmed American format with team name in button.</td></tr>
+    <h2>6. Game / Event Page</h2>
+    <table class="st"><tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
+    <tr><td>Odds button label</td><td>"2 · NY Knicks" / "1 · ATL Hawks" — position numbers included</td><td>Team name only: "NY Knicks" / "ATL Hawks". Position numbers removed.</td><td>SuperBets game detail — team name as label, no position numbers.</td></tr>
+    <tr><td>Odds format</td><td>Decimal (1.92, 1.88...)</td><td>American throughout (-108, -112, -110, +105, -121...).</td><td>SuperBets game detail confirmed.</td></tr>
+    <tr><td>Market tab selected style</td><td>White bg selected tab (Altenar default)</td><td>Red underline + red text. No fill on tab itself.</td><td>SuperBets "Principal" tab — underline style confirmed.</td></tr>
+    <tr><td>Scoreboard</td><td>Dashes with no context — looks broken</td><td>Team badge + name. Q1/Q2/Q3/Q4/R headers. "Not started" status.</td><td>SuperBets game detail scoreboard confirmed.</td></tr>
+    <tr><td>Boosted cards</td><td>Dark on dark — unreadable</td><td>White card (#fff) on dark bg. Shadow 0 2px 8px rgba(0,0,0,0.4). Maximum contrast.</td><td>User preferred white card version. SuperBets also uses white blocks on dark.</td></tr>
     </table>
   </div>
 
   <div class="spec-sec">
-    <h2>7. Game/Event Page — Specific Changes</h2>
-    <table class="spec-table">
-      <tr><th>Element</th><th>Original</th><th>Proposed</th><th>Source</th></tr>
-      <tr><td>Scoreboard header</td><td>Dashes shown as "- - - -" for quarters. No team identity icon. Looks broken.</td><td>Team badge circle (initials) + team name. Q1/Q2/Q3/Q4/R column headers. "Not started" status label. Clean grid layout.</td><td>SuperBets game detail page — confirmed scoreboard format with jersey icons and quarter columns.</td></tr>
-      <tr><td>Market type tab "Main" (selected)</td><td>White bg selected tab (Altenar default)</td><td>Red underline + red text + bold weight. NO background fill on the tab itself.</td><td>SuperBets game detail "Principal" tab — underline style, not filled. Confirmed.</td></tr>
-      <tr><td>Odds buttons (2-col layout)</td><td>Dark grey, decimal format, team number only ("1", "2")</td><td>Dark grey bg, white text, American format. Team name as label left, American odds value right.</td><td>SuperBets game detail — "NY Knicks +107" / "ATL Hawks -121" confirmed layout.</td></tr>
-      <tr><td>Betslip — with selection</td><td>Empty / not demonstrated</td><td>Shows active selection card with: match name, selection, odds in red, stake input, potential return, Place Bet CTA button in red.</td><td>Standard Altenar betslip behavior — this is how it appears when a selection is made.</td></tr>
-      <tr><td>Boosted Odds cards (game page)</td><td>Dark on dark, "BB" + teal "BOOSTED ODDS" badge — hard to read</td><td>WHITE card on dark bg. "BB" grey badge + "BOOSTED ODDS" blue badge. Text #374151 on white. Green border on odds CTA.</td><td>User preferred white card version. SuperBets also uses white content blocks on dark bg for game page.</td></tr>
+    <h2>7. Red Usage Count — Before vs After</h2>
+    <table class="st"><tr><th>Element</th><th>Original count</th><th>V1 Proposed</th><th>V2 Proposed</th></tr>
+    <tr><td>Panel headers (right side)</td><td>4 red fills</td><td>4 red fills — kept</td><td>0 — grey #2a2f3a</td></tr>
+    <tr><td>Sidebar headers</td><td>2 red fills</td><td>2 red fills — kept</td><td>0 — grey</td></tr>
+    <tr><td>LIVE / EN VIVO badge</td><td>1+ per card</td><td>1+ — kept</td><td>1+ — kept</td></tr>
+    <tr><td>Boosted Odds section header</td><td>1 full-width red bar</td><td>0 — removed</td><td>0 — removed</td></tr>
+    <tr><td>League group header (NBA·USA)</td><td>1 full red bar</td><td>0 — dark card</td><td>0 — dark card</td></tr>
+    <tr><td>Selected market tab (Winner)</td><td>1</td><td>1 — kept</td><td>1 — kept</td></tr>
+    <tr><td>Active sport pill</td><td>1</td><td>1 — kept</td><td>1 — kept</td></tr>
+    <tr><td>Selected odds button</td><td>WHITE — no brand signal</td><td>Red fill — added</td><td>Red fill — kept</td></tr>
+    <tr><td>Place Bet CTA</td><td>Red</td><td>Red — kept</td><td>Red — kept</td></tr>
+    <tr><td>Total simultaneous</td><td>~10–12</td><td>~7–8 (30% reduction)</td><td>~3–4 (70% reduction)</td></tr>
     </table>
   </div>
-
-  <div class="spec-sec">
-    <h2>8. Summary: Red Color Usage — Before vs After</h2>
-    <table class="spec-table">
-      <tr><th>Red element</th><th>Original count</th><th>Proposed count</th><th>Change</th></tr>
-      <tr><td>Panel headers (right side)</td><td>4 (Fast code, Search bets, Betslip, Popular bets)</td><td>4 — no change. These are correct per references.</td><td>Kept</td></tr>
-      <tr><td>Sidebar headers (Favourites, Top Leagues)</td><td>2</td><td>2 — no change. These are correct per references.</td><td>Kept</td></tr>
-      <tr><td>EN VIVO / LIVE badge</td><td>1+</td><td>1 per visible card — no change. This is the primary red signal.</td><td>Kept</td></tr>
-      <tr><td>"Boosted Odds" section header bar</td><td>1 full-width red bar in content area</td><td>0 — removed fill, replaced with plain icon + text.</td><td>Removed</td></tr>
-      <tr><td>"NBA · USA" league group header</td><td>1 full red bar</td><td>0 — dark card, no fill.</td><td>Removed</td></tr>
-      <tr><td>Selected market tab (Winner)</td><td>1</td><td>1 — kept. Correct use.</td><td>Kept</td></tr>
-      <tr><td>Active sport pill tab (Live Now)</td><td>1</td><td>1 — kept. Correct use.</td><td>Kept</td></tr>
-      <tr><td>Selected odds button</td><td>Showed as WHITE (Altenar default) — no brand signal</td><td>1 — RED fill. Changed to brand color to signal active betting action.</td><td>Changed from white → red</td></tr>
-      <tr><td>Active date tab / filter pills</td><td>Multiple red fills scattered</td><td>Red fills maintained but as smaller pill shapes — reduced visual mass per element.</td><td>Refined</td></tr>
-      <tr><td>Header color V2 toggle</td><td>N/A</td><td>Toggle in top bar switches all section/panel headers from red fill (#e4002b) to dark steel grey (#2a2f3a dark / #53565a light). Red is then reserved exclusively for: LIVE badge, selected odds button, active sport pill, active filter pill, Place Bet CTA. Use this to present both options to Altenar team.</td><td>User request — V2 grey reduces total red by an additional 6 elements, leaving only functional/action states in red.</td></tr>
-      <tr><td>Total simultaneous red on screen</td><td>~10–12 elements</td><td>~7–8. A 30–40% reduction in red surface area, concentrated in structural chrome (headers) and a single action state (selected odds).</td><td>Net reduction</td></tr>
-    </table>
-  </div>
-
 </div>
 </div>
 
 <script>
 function setMode(m){
-  document.body.className=m;
-  document.getElementById('bd').className='cb'+(m==='dark'?' on':'');
-  document.getElementById('bl').className='cb'+(m==='light'?' on':'');
+  const b=document.body;
+  const wasV2=b.classList.contains('v2');
+  b.className=m+(wasV2?' v2':'');
+  document.getElementById('bdark').className='bb'+(m==='dark'?' on':'');
+  document.getElementById('blight').className='bb'+(m==='light'?' on':'');
 }
 function setColor(v){
   const b=document.body;
   if(v==='v2'){b.classList.add('v2');}else{b.classList.remove('v2');}
-  document.getElementById('bv1').className='cb'+(v==='v1'?' on':'');
-  document.getElementById('bv2').className='cb'+(v==='v2'?' on':'');
+  document.getElementById('bv1').className='bb'+(v==='v1'?' on':'');
+  document.getElementById('bv2').className='bb'+(v==='v2'?' on':'');
 }
 function setPage(p){
-  document.querySelectorAll('.page,.specpanel').forEach(el=>el.classList.remove('on'));
-  document.querySelectorAll('.pb').forEach(el=>el.classList.remove('on'));
-  const el=document.getElementById('pg-'+p);
-  if(el) el.classList.add('on');
-  const ids={'home':'p1','tournament':'p2','event':'p3','spec':'p4'};
-  if(ids[p]) document.getElementById(ids[p]).classList.add('on');
+  document.querySelectorAll('.pg,.specpanel').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.bb.on2,.bb[id^="pp"]').forEach(e=>{if(e.id&&e.id.startsWith('pp'))e.classList.remove('on2');});
+  const ids={home:'pp1',tournament:'pp2',event:'pp3',spec:'pp4'};
+  document.getElementById('pg-'+p).classList.add('on');
+  if(ids[p]) document.getElementById(ids[p]).classList.add('on2');
 }
 </script>
 </body>
